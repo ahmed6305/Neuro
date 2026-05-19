@@ -53,7 +53,7 @@ const QuantumMath = () => {
             ans = a * b;
         }
 
-        return { text: `${a} ${op} ${b}`, answer: ans, id: Math.random() };
+        return { text: `${a} ${op} ${b}`, answer: ans, id: crypto.randomUUID() };
     };
 
     const handleStartClick = () => {
