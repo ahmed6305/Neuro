@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, RefreshCw, Calculator, Pause, ArrowLeft } from 'lucide-react';
+import { Play, RefreshCw, Pause, ArrowLeft } from 'lucide-react';
 import { useGameContext } from '../../context/GameContext';
 import GameInstructions from '../common/GameInstructions';
 import soundManager from '../../utils/SoundManager';
