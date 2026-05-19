@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
     LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -16,12 +16,14 @@ const Stats = () => {
     const { gameHistory, skills } = state;
 
     // Process history for Line Chart (Score over time)
-    const historyData = [...gameHistory].reverse().map((game, index) => ({
-        name: index + 1,
-        score: game.score,
-        game: game.gameId,
-        date: new Date(game.date).toLocaleDateString()
-    }));
+    const historyData = useMemo(() => {
+        return [...gameHistory].reverse().map((game, index) => ({
+            name: index + 1,
+            score: game.score,
+            game: game.gameId,
+            date: new Date(game.date).toLocaleDateString()
+        }));
+    }, [gameHistory]);
 
     // Process history for Bar Chart (Games Played Distribution)
     const gameCounts = gameHistory.reduce((acc, game) => {
