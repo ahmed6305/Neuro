@@ -7,6 +7,47 @@ export const useGameContext = () => {
     return useContext(GameContext);
 };
 
+// Achievements Definition
+export const ACHIEVEMENTS = [
+    { id: 'first_steps', title: 'First Steps', description: 'Play your first game', icon: '🌱' },
+    { id: 'high_scorer', title: 'High Scorer', description: 'Score over 1000 points in a single game', icon: '🏆' },
+    { id: 'dedicated', title: 'Dedicated', description: 'Play 10 games total', icon: '⭐' },
+    { id: 'addicted', title: 'Brainiac', description: 'Play 50 games total', icon: '🧠' },
+    { id: 'memory_master', title: 'Memory Master', description: 'Score > 1000 in Memory Matrix', icon: '🧩' },
+    { id: 'speed_demon', title: 'Speed Demon', description: 'Score > 500 in Speed Match', icon: '⚡' },
+    { id: 'math_whiz', title: 'Math Whiz', description: 'Score > 500 in Quantum Math', icon: '➗' },
+    { id: 'eagle_eye', title: 'Eagle Eye', description: 'Score > 1000 in Eagle Eye', icon: '🦅' },
+    { id: 'pattern_pro', title: 'Pattern Pro', description: 'Score > 500 in Pattern Path', icon: '🗺️' },
+    { id: 'word_wizard', title: 'Word Wizard', description: 'Score > 500 in Word Scramble', icon: '📝' },
+];
+
+export const checkAchievements = (profile, gameId, score) => {
+    const newAchievements = [];
+    const currentIds = profile.achievements || [];
+
+    // Helper to add if not exists
+    const unlock = (id) => {
+        if (!currentIds.includes(id)) {
+            newAchievements.push(id);
+        }
+    };
+
+    // Checks
+    if (profile.stats.gamesPlayed + 1 >= 1) unlock('first_steps');
+    if (score >= 1000) unlock('high_scorer');
+    if (profile.stats.gamesPlayed + 1 >= 10) unlock('dedicated');
+    if (profile.stats.gamesPlayed + 1 >= 50) unlock('addicted');
+
+    if (gameId === 'memory-matrix' && score > 1000) unlock('memory_master');
+    if (gameId === 'speed-match' && score > 500) unlock('speed_demon');
+    if (gameId === 'quantum-math' && score > 500) unlock('math_whiz');
+    if (gameId === 'eagle-eye' && score > 1000) unlock('eagle_eye');
+    if (gameId === 'pattern-path' && score > 500) unlock('pattern_pro');
+    if (gameId === 'word-scramble' && score > 500) unlock('word_wizard');
+
+    return newAchievements;
+};
+
 export const GameProvider = ({ children }) => {
     // Initial State for a new profile
     const createInitialProfile = (name) => ({
@@ -125,47 +166,6 @@ export const GameProvider = ({ children }) => {
                 }
             }
         }));
-    };
-
-    // Achievements Definition
-    const ACHIEVEMENTS = [
-        { id: 'first_steps', title: 'First Steps', description: 'Play your first game', icon: '🌱' },
-        { id: 'high_scorer', title: 'High Scorer', description: 'Score over 1000 points in a single game', icon: '🏆' },
-        { id: 'dedicated', title: 'Dedicated', description: 'Play 10 games total', icon: '⭐' },
-        { id: 'addicted', title: 'Brainiac', description: 'Play 50 games total', icon: '🧠' },
-        { id: 'memory_master', title: 'Memory Master', description: 'Score > 1000 in Memory Matrix', icon: '🧩' },
-        { id: 'speed_demon', title: 'Speed Demon', description: 'Score > 500 in Speed Match', icon: '⚡' },
-        { id: 'math_whiz', title: 'Math Whiz', description: 'Score > 500 in Quantum Math', icon: '➗' },
-        { id: 'eagle_eye', title: 'Eagle Eye', description: 'Score > 1000 in Eagle Eye', icon: '🦅' },
-        { id: 'pattern_pro', title: 'Pattern Pro', description: 'Score > 500 in Pattern Path', icon: '🗺️' },
-        { id: 'word_wizard', title: 'Word Wizard', description: 'Score > 500 in Word Scramble', icon: '📝' },
-    ];
-
-    const checkAchievements = (profile, gameId, score) => {
-        const newAchievements = [];
-        const currentIds = profile.achievements || [];
-
-        // Helper to add if not exists
-        const unlock = (id) => {
-            if (!currentIds.includes(id)) {
-                newAchievements.push(id);
-            }
-        };
-
-        // Checks
-        if (profile.stats.gamesPlayed + 1 >= 1) unlock('first_steps');
-        if (score >= 1000) unlock('high_scorer');
-        if (profile.stats.gamesPlayed + 1 >= 10) unlock('dedicated');
-        if (profile.stats.gamesPlayed + 1 >= 50) unlock('addicted');
-
-        if (gameId === 'memory-matrix' && score > 1000) unlock('memory_master');
-        if (gameId === 'speed-match' && score > 500) unlock('speed_demon');
-        if (gameId === 'quantum-math' && score > 500) unlock('math_whiz');
-        if (gameId === 'eagle-eye' && score > 1000) unlock('eagle_eye');
-        if (gameId === 'pattern-path' && score > 500) unlock('pattern_pro');
-        if (gameId === 'word-scramble' && score > 500) unlock('word_wizard');
-
-        return newAchievements;
     };
 
     const addGameSession = (gameId, score, skillTags) => {
