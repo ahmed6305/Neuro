@@ -114,6 +114,9 @@ const MemoryMatrix = () => {
         }
     };
 
+    const patternSet = new Set(pattern);
+    const userPatternSet = new Set(userPattern);
+
     return (
         <div className="flex flex-col items-center justify-center w-full max-w-2xl mx-auto p-4 min-h-[calc(100vh-4rem)]">
             <GameInstructions
@@ -203,8 +206,8 @@ const MemoryMatrix = () => {
                         }}
                     >
                         {Array.from({ length: gridSize * gridSize }).map((_, i) => {
-                            const isPattern = pattern.includes(i);
-                            const isSelected = userPattern.includes(i);
+                            const isPattern = patternSet.has(i);
+                            const isSelected = userPatternSet.has(i);
                             const isWrong = isSelected && !isPattern;
 
                             let bgClass = 'bg-slate-800';
