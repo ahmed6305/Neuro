@@ -33,13 +33,6 @@ export const GameProvider = ({ children }) => {
         }
     });
 
-    // Global State Structure
-    // {
-    //    activeProfileId: '...',
-    //    profiles: { 'id': { ...profileData } },
-    //    leaderboards: { 'gameId': [ { name, score, date } ] }
-    // }
-
     const [state, setState] = useState(() => {
         const savedState = localStorage.getItem('neuro1_state_v2');
         if (savedState) {
