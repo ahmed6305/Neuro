@@ -50,17 +50,21 @@ const PatternPath = () => {
 
         const pathLength = Math.min(size * size, 3 + Math.floor(lvl * growth));
         const newPath = [];
+        const visited = new Set();
         let current = Math.floor(Math.random() * (size * size));
+
         newPath.push(current);
+        visited.add(current);
 
         for (let i = 0; i < pathLength - 1; i++) {
             const neighbors = getNeighbors(current, size);
-            const validNeighbors = neighbors.filter(n => !newPath.includes(n));
+            const validNeighbors = neighbors.filter(n => !visited.has(n));
 
             if (validNeighbors.length === 0) break; // Stuck, just end path here
 
             const next = validNeighbors[Math.floor(Math.random() * validNeighbors.length)];
             newPath.push(next);
+            visited.add(next);
             current = next;
         }
         return newPath;
