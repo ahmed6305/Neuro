@@ -8,7 +8,11 @@ export const useGameContext = () => {
 };
 
 export const GameProvider = ({ children }) => {
-    // Initial State for a new profile
+    /**
+     * Creates the initial state for a new profile
+     * @param {string} name - The name of the new profile
+     * @returns {Object} The initial profile data structure
+     */
     const createInitialProfile = (name) => ({
         id: Date.now().toString(),
         name: name,
@@ -33,12 +37,12 @@ export const GameProvider = ({ children }) => {
         }
     });
 
-    // Global State Structure
-    // {
-    //    activeProfileId: '...',
-    //    profiles: { 'id': { ...profileData } },
-    //    leaderboards: { 'gameId': [ { name, score, date } ] }
-    // }
+    /**
+     * @typedef {Object} GlobalState
+     * @property {string} activeProfileId - The ID of the currently active profile
+     * @property {Object.<string, Object>} profiles - Dictionary of profiles indexed by profile ID
+     * @property {Object.<string, Array<{name: string, score: number, date: string}>>} leaderboards - Leaderboards indexed by game ID
+     */
 
     const [state, setState] = useState(() => {
         const savedState = localStorage.getItem('neuro1_state_v2');
