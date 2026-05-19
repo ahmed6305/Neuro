@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
     LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -16,23 +16,27 @@ const Stats = () => {
     const { gameHistory, skills } = state;
 
     // Process history for Line Chart (Score over time)
-    const historyData = [...gameHistory].reverse().map((game, index) => ({
-        name: index + 1,
-        score: game.score,
-        game: game.gameId,
-        date: new Date(game.date).toLocaleDateString()
-    }));
+    const historyData = useMemo(() => {
+        return [...gameHistory].reverse().map((game, index) => ({
+            name: index + 1,
+            score: game.score,
+            game: game.gameId,
+            date: new Date(game.date).toLocaleDateString()
+        }));
+    }, [gameHistory]);
 
     // Process history for Bar Chart (Games Played Distribution)
-    const gameCounts = gameHistory.reduce((acc, game) => {
-        acc[game.gameId] = (acc[game.gameId] || 0) + 1;
-        return acc;
-    }, {});
+    const distributionData = useMemo(() => {
+        const gameCounts = gameHistory.reduce((acc, game) => {
+            acc[game.gameId] = (acc[game.gameId] || 0) + 1;
+            return acc;
+        }, {});
 
-    const distributionData = Object.keys(gameCounts).map(key => ({
-        name: key.replace('-', ' ').toUpperCase(),
-        count: gameCounts[key]
-    }));
+        return Object.keys(gameCounts).map(key => ({
+            name: key.replace('-', ' ').toUpperCase(),
+            count: gameCounts[key]
+        }));
+    }, [gameHistory]);
 
     const COLORS = ['#3b82f6', '#ef4444', '#22c55e', '#eab308', '#a855f7', '#ec4899', '#06b6d4'];
 
