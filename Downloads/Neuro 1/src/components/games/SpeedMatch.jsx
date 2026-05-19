@@ -34,7 +34,7 @@ const SpeedMatch = () => {
         return {
             shape: SHAPES[Math.floor(Math.random() * SHAPES.length)],
             color: COLORS[Math.floor(Math.random() * COLORS.length)],
-            id: Math.random()
+            id: crypto.randomUUID()
         };
     };
 
@@ -133,7 +133,7 @@ const SpeedMatch = () => {
         setPreviousCard(currentCard);
 
         if (Math.random() < 0.3 && currentCard) {
-            setCurrentCard({ ...currentCard, id: Math.random() });
+            setCurrentCard({ ...currentCard, id: crypto.randomUUID() });
         } else {
             setCurrentCard(generateCard());
         }
